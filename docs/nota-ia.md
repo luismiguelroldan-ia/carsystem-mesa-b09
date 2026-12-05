@@ -3,7 +3,7 @@
 ## IA usada para construir
 
 El código, la documentación y las pruebas de este repositorio se construyeron con **Claude (Anthropic) en Claude Code**,
-como ejercicio de aprendizaje individual de Luis Miguel. Cada pieza se revisó y se probó con el guion del README
+como ejercicio de aprendizaje. Cada pieza se revisó y se probó con el guion del README
 y con `npm test`.
 
 ## IA dentro del producto

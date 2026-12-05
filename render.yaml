@@ -1,0 +1,40 @@
+# Blueprint de Render: https://render.com/docs/blueprint-spec
+# Render → New → Blueprint → este repositorio → Apply.
+services:
+  - type: web
+    name: carsystem-mesa-b09
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --omit=dev --no-fund --no-audit && node scripts/preparar.js
+    startCommand: node src/server.js
+    healthCheckPath: /api/catalogo/filtros
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: SEGUIMIENTO_MINUTOS
+        value: "2"
+      - key: ROAS_UMBRAL
+        value: "3"
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash-lite
+      # Render genera valores aleatorios; se ven en la pestaña Environment del servicio
+      - key: PASS_GERENCIA
+        generateValue: true
+      - key: PASS_ASESOR
+        generateValue: true
+      - key: BI_TOKEN
+        generateValue: true
+      # Se llenan a mano en Render (opcionales); nunca en el repositorio
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false

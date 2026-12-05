@@ -16,14 +16,16 @@
   es temporal: al reiniciarse, la base se recrea desde los CSV. Para la calificación es suficiente; en producción
   se usaría un disco persistente o PostgreSQL.
 
-## Pasos en Render
+## Pasos en Render (Blueprint)
 
-1. Subir el repositorio a GitHub (sin `.env`, sin `data/*.db`).
-2. Render → *New → Web Service* → conectar el repositorio.
-3. Build command: `npm install --omit=dev && node scripts/preparar.js` · Start command: `node src/server.js`.
-4. *Environment*: `PASS_GERENCIA`, `PASS_ASESOR` (mínimo 10 caracteres), `BI_TOKEN`, `GEMINI_API_KEY`,
-   `PUBLIC_URL=https://<servicio>.onrender.com`, `COOKIE_SECURE=1`, `SEGUIMIENTO_MINUTOS=2` y, si los hay, `SMTP_*` y `WEBHOOK_URL`.
-5. Abrir la URL y probar el guion del README.
+La configuración está en `render.yaml`: Node 24, comandos de build y arranque, verificación de salud, cookies seguras
+y contraseñas/token generados al azar por Render.
+
+1. render.com → *Get Started* → entrar con GitHub y autorizar el repositorio `carsystem-mesa-b09`.
+2. *New → Blueprint* → elegir el repositorio → *Apply*. Los campos opcionales (`GEMINI_API_KEY`, `WEBHOOK_URL`, `SMTP_*`) pueden quedar vacíos.
+3. Esperar el primer despliegue (3–5 min) y abrir la URL `https://carsystem-mesa-b09.onrender.com` (o la que asigne Render).
+4. Contraseñas de prueba: servicio → *Environment* → `PASS_GERENCIA` y `PASS_ASESOR`.
+5. Probar el guion del README. La URL pública para el enlace de baja se toma de `RENDER_EXTERNAL_URL`.
 
 ## Controles activados al publicar
 

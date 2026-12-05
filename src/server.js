@@ -240,7 +240,8 @@ async function seguimiento() {
     const espera = SEG_MIN() * (q.recordatorios + 1);
     if (min(q.respondida_en, ahora()) < espera) continue;
     const cl = db.prepare('SELECT token_baja FROM clientes WHERE id=?').get(q.cliente_id);
-    const base = process.env.PUBLIC_URL || `http://localhost:${process.env.PORT || 3000}`;
+    // Render define RENDER_EXTERNAL_URL con la URL pública del servicio
+    const base = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${process.env.PORT || 3000}`;
     const texto = AB[q.ab_version || 'A'](q.cliente.split(' ')[0], q) + `\n\nSi no quiere recibir más mensajes: ${base}/api/baja/${cl.token_baja}`;
     db.prepare('UPDATE cotizaciones SET recordatorios = recordatorios + 1 WHERE id = ?').run(q.id);
     await enviarCorreo({ cotizacion_id: q.id, para: q.email, asunto: `Recordatorio · cotización ${q.codigo}`, texto, tipo: 'recordatorio', version: q.ab_version });

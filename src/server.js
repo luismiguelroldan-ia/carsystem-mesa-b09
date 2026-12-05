@@ -187,6 +187,7 @@ app.post('/api/cotizaciones/:id/cerrar', requiere('asesor', 'gerencia'), (req, r
       db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); throw e; }
     audit(req.user, 'cierre_' + resultado, q.codigo, { motivo });
+    if (q.campana) revisarRoas(q.campana).catch(e => console.error('[roas]', e.message));
     res.json({ ok: true });
   } catch (e) { err(res, e); }
 });
@@ -209,6 +210,23 @@ app.put('/api/productos/:sku/precio', requiere('gerencia'), (req, res) => {
 });
 app.get('/api/rfm', requiere('gerencia'), (req, res) => res.json(rfm()));
 app.get('/api/campanas', requiere('gerencia'), (req, res) => res.json(campanas()));
+
+// Alerta de Marketing: cuando el ROAS de una campaña cae bajo ROAS_UMBRAL se avisa al webhook (Make u otro),
+// como máximo una vez cada 24 h por campaña.
+async function revisarRoas(solo = null) {
+  const avisadas = [];
+  for (const c of campanas().filter(c => c.alerta && (!solo || c.codigo === solo))) {
+    const reciente = db.prepare(`SELECT 1 FROM mensajes WHERE tipo='webhook' AND asunto='alerta_roas' AND cuerpo LIKE ? AND fecha > datetime('now','-1 day')`).get(`%"${c.codigo}"%`);
+    if (reciente) continue;
+    await webhook('alerta_roas', { campana: c.codigo, nombre: c.nombre, roas: c.roas, umbral: +(process.env.ROAS_UMBRAL || 3), inversion: c.inversion, ventas: c.ventas, costo_por_venta: c.costo_por_venta });
+    audit(null, 'alerta_roas', c.codigo, { roas: c.roas });
+    avisadas.push(c.codigo);
+  }
+  return avisadas;
+}
+app.post('/api/campanas/alertas', requiere('gerencia'), async (req, res) => {
+  try { res.json({ avisadas: await revisarRoas() }); } catch (e) { err(res, e, 500); }
+});
 app.get('/api/auditoria', requiere('gerencia'), (req, res) => res.json(db.prepare('SELECT * FROM auditoria ORDER BY id DESC LIMIT 200').all()));
 app.post('/api/respaldo', requiere('gerencia'), (req, res) => {
   const f = require('../scripts/respaldo').respaldar();

@@ -41,14 +41,17 @@ function login(req, res) {
   const clave_bloqueo = ip + '|' + usuario.trim().toLowerCase();
   const ahora = Date.now();
   const lista = (intentos.get(clave_bloqueo) || []).filter(t => ahora - t < 15 * 60e3);
-  if (lista.length >= 8) return res.status(429).json({ error: 'Demasiados intentos con este usuario. Espere 15 minutos.' });
+  // segundo límite por usuario sin importar la IP: X-Forwarded-For lo puede falsear el cliente
+  const porUsuario = (intentos.get('*|' + usuario.trim().toLowerCase()) || []).filter(t => ahora - t < 15 * 60e3);
+  if (lista.length >= 8 || porUsuario.length >= 30) return res.status(429).json({ error: 'Demasiados intentos con este usuario. Espere 15 minutos.' });
   const u = open().prepare('SELECT * FROM usuarios WHERE usuario = ? AND activo = 1').get(usuario.trim().toLowerCase());
   if (!u || !verify(clave, u.salt, u.hash)) {
     lista.push(ahora); intentos.set(clave_bloqueo, lista);
+    porUsuario.push(ahora); intentos.set('*|' + usuario.trim().toLowerCase(), porUsuario);
     audit({ usuario: usuario.slice(0, 40) }, 'login_fallido', 'usuarios', { ip });
     return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
   }
-  intentos.delete(clave_bloqueo);
+  intentos.delete(clave_bloqueo); intentos.delete('*|' + u.usuario);
   const token = crypto.randomBytes(32).toString('hex');
   SESIONES.set(token, { usuario: u.usuario, rol: u.rol, nombre: u.nombre, expira: ahora + HORAS * 3600e3 });
   audit(u, 'login', 'usuarios', null);

@@ -12,7 +12,8 @@
     "start": "node --env-file=.env src/server.js",
     "test": "node --test test/precios.test.js",
     "respaldo": "node scripts/respaldo.js",
-    "evaluar-ia": "node --env-file=.env scripts/evaluar-ia.js"
+    "evaluar-ia": "node --env-file=.env scripts/evaluar-ia.js",
+    "evidencias-seguridad": "node --env-file=.env scripts/evidencias-seguridad.js"
   },
   "author": "",
   "license": "UNLICENSED",

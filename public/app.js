@@ -181,6 +181,10 @@ async function cargarAudit() {
   const L = await api('/api/auditoria');
   $('#audit').innerHTML = `<table><tr><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Entidad</th><th>Detalle</th></tr>${L.map(a => `<tr><td>${fecha(a.fecha)}</td><td>${esc(a.usuario)}</td><td>${esc(a.rol || '')}</td><td>${esc(a.accion)}</td><td>${esc(a.entidad || '')}</td><td><code>${esc(a.detalle || '')}</code></td></tr>`).join('')}</table>`;
 }
+$('#btnRoas').addEventListener('click', async () => {
+  try { const r = await api('/api/campanas/alertas', { method: 'POST' }); $('#roasMsg').textContent = r.avisadas.length ? 'Alerta enviada: ' + r.avisadas.join(', ') : 'Sin alertas nuevas (ya se avisó en las últimas 24 h o todas están sobre el umbral).'; }
+  catch (er) { toast(er.message); }
+});
 $('#btnResp').addEventListener('click', async () => { try { const r = await api('/api/respaldo', { method: 'POST' }); $('#respMsg').textContent = 'Respaldo: ' + r.archivo; cargarAudit(); } catch (er) { toast(er.message); } });
 
 // ---------- actualización en vivo ----------

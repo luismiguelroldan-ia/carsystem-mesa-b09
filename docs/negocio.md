@@ -1,0 +1,47 @@
+# Informe de negocio · componente 8 (relacionamiento)
+
+> Recorrido por segmento: **taller** recurrente y a crédito; **particular** de una compra.
+> Las piezas visuales (lanzamiento, plantillas, diagramas) se diseñan a mano en Canva o Figma, sin imágenes generadas
+> por IA, y sus enlaces de visualización se agregan aquí. **Pendiente: enlaces de Canva/Figma.**
+
+## Lo que el MVP ya usa en funcionamiento
+
+| Frente | Pieza | Dónde vive en el MVP |
+|---|---|---|
+| Marketing | Atribución con enlace y código (`?c=WA-CMP01` … `WA-CMP05`, propio `WA-LANZ26`) | `campanas`; la cotización guarda la campaña |
+| Marketing | Panel de costo por venta, ROAS y embudo | Pestaña *Campañas* y *Tablero* |
+| Marketing | Escenario con 20 % menos de inversión y alerta de ROAS bajo el umbral (`ROAS_UMBRAL=3`) | Columna *Escenario −20 %* y etiqueta *bajo umbral* |
+| Contenidos | Base de conocimiento (12 preguntas) en la base de datos | `conocimiento` · caja *¿Tienes una pregunta?* |
+| Contenidos | Instrucciones de Gemini versionadas (v1 → v2) con reglas anti-manipulación | `src/ai.js` · parámetro `ia_version` |
+| Contenidos | A/B del recordatorio (A: disponibilidad; B: urgencia por existencias limitadas) | `server.js` (`AB`) · indicador 9 |
+| E-Commerce | Cartera RFM y regla por segmento que aplica la API | `/api/rfm`, `reglas_segmento` (Taller −8 %, Taller crédito −5 %, Campeón −3 %) |
+| E-Commerce | Oferta de inauguración con vigencia (−10 % particulares, 1–31 dic 2026) | `ofertas` · `src/pricing.js` |
+| E-Commerce | Margen mínimo 20 % sobre costo en toda regla y oferta; 5 pruebas de precio | `npm test` (5/5 en verde) |
+| E-Commerce | Punto de reorden con la demanda de 13 semanas (INV-01) | Pestaña *Inventario* |
+
+## Criterios de aceptación (5)
+
+| # | Criterio | Resultado |
+|---|---|---|
+| 1 | Con existencias, la cotización se envía sola en segundos | Cumple: 0,2–0,4 s en las pruebas |
+| 2 | Sin existencias, el asesor recibe urgencia y borrador y confirma | Cumple (Gemini o regla local sin clave) |
+| 3 | Toda pérdida tiene motivo y toda venta descuenta existencias | Cumple: la API rechaza la pérdida sin motivo |
+| 4 | Ningún precio rompe el margen mínimo | Cumple: 5/5 pruebas; la API rechaza precios bajo el piso |
+| 5 | Seguimiento solo con autorización, máx. 2 mensajes y baja | Cumple: consentimiento separado y enlace de baja |
+
+## Lectura del tablero (línea base → MVP)
+
+- **Tiempo de respuesta**: de 4 h (mediana COT-01) a segundos en las cotizaciones con existencias.
+- **Respuestas automáticas**: de 0 % a la proporción de solicitudes con existencias (10 de 12 referencias tienen stock).
+- **Cotizaciones con canal**: de ~74 % con origen registrado a 100 % (canal obligatorio y código de campaña).
+- **ROAS histórico**: CMP-01 0,09x (pauta de vacaciones, $650.000 por 1 venta) y CMP-02 1,81x: ambas bajo el umbral de 3x.
+
+## Precisión y ataques de la IA
+
+Ver `docs/evidencias/evaluacion-ia.md` (`npm run evaluar-ia`). Completar con la clave de Gemini configurada.
+
+## Recomendación firmada por disciplina
+
+- **Marketing digital**: reasignar la pauta de CMP-01 a la difusión de talleres (CMP-03), que vendió $2,9 M sin inversión; medir todo con `?c=`. — *firma pendiente*
+- **Contenidos digitales**: publicar la base de conocimiento como respuestas rápidas en WhatsApp e Instagram y mantener la versión v2 de instrucciones. — *firma pendiente*
+- **E-Commerce**: priorizar la reposición de los SKU bajo el punto de reorden y sostener la oferta de inauguración solo en particulares. — *firma pendiente*

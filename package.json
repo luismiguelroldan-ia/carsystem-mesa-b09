@@ -1,0 +1,28 @@
+{
+  "name": "carsystem-mesa-b09",
+  "version": "1.0.0",
+  "description": "Carsystem 360 · MVP nivel alto · Mesa B-09",
+  "main": "src/server.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "preparar": "node scripts/preparar.js",
+    "start": "node --env-file=.env src/server.js",
+    "test": "node --test test/precios.test.js",
+    "respaldo": "node scripts/respaldo.js",
+    "evaluar-ia": "node --env-file=.env scripts/evaluar-ia.js"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "private": true
+}

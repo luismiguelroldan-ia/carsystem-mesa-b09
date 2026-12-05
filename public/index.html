@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carsystem · Cotiza tu repuesto</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="logo.png" alt="Carsystem"><span>Repuestos · Medellín</span></a>
+    <nav id="nav" class="nav"></nav>
+    <div id="who" class="who"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- PÚBLICO -->
+  <section id="v-publico" class="view">
+    <div class="hero">
+      <h1>Encuentra el repuesto correcto <span>y recibe el precio en segundos</span></h1>
+      <p>Elige tu carro. Si el repuesto está en bodega, la cotización te llega al correo de inmediato.</p>
+      <div id="campBadge" class="badge" hidden></div>
+    </div>
+    <div class="filters card">
+      <div><label for="fMarca">Marca</label><select id="fMarca"><option value="">Todas</option></select></div>
+      <div><label for="fLinea">Línea</label><select id="fLinea"><option value="">Todas</option></select></div>
+      <div><label for="fAnio">Año</label><input id="fAnio" type="number" min="1990" max="2030" placeholder="Ej. 2016"></div>
+    </div>
+    <div id="catalogo" class="grid"></div>
+
+    <div class="card faq">
+      <h3>¿Tienes una pregunta?</h3>
+      <form id="faqForm" class="row"><input id="faqQ" maxlength="400" placeholder="Ej. ¿Cuánto vale el domicilio?"><button class="btn">Preguntar</button></form>
+      <p id="faqA" class="muted"></p>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="v-login" class="view" hidden>
+    <form id="loginForm" class="card narrow">
+      <h2>Ingreso del equipo</h2>
+      <label for="lU">Usuario</label><input id="lU" autocomplete="username" required>
+      <label for="lP">Contraseña</label><input id="lP" type="password" autocomplete="current-password" required>
+      <button class="btn">Ingresar</button>
+      <p id="lErr" class="err"></p>
+    </form>
+  </section>
+
+  <section id="v-bandeja" class="view" hidden><h2>Bandeja del asesor</h2><p class="muted">Solicitudes sin existencias. La IA sugiere urgencia y borrador; tú decides qué se envía. El precio lo pone la API en {PRECIO}.</p><div id="bandeja"></div></section>
+  <section id="v-cotizaciones" class="view" hidden><h2>Cotizaciones</h2><div class="tbl" id="cotis"></div></section>
+  <section id="v-tablero" class="view" hidden><h2>Tablero · 9 indicadores</h2><p class="muted" id="tabAct"></p><div id="tablero" class="kpis"></div></section>
+  <section id="v-inventario" class="view" hidden><h2>Inventario y punto de reorden</h2><p class="muted">Existencias reales (conteo físico) frente a la hoja anterior. Solo gerencia cambia precios; la API exige el margen mínimo.</p><div class="tbl" id="inv"></div></section>
+  <section id="v-campanas" class="view" hidden><h2>Campañas · ROAS y costo por venta</h2><div class="tbl" id="camp"></div></section>
+  <section id="v-rfm" class="view" hidden><h2>Cartera RFM</h2><p class="muted">Solo gerencia. Recencia, frecuencia y monto de compra por cliente.</p><div class="tbl" id="rfm"></div></section>
+  <section id="v-buzon" class="view" hidden><h2>Buzón de salida</h2><p class="muted">Correos y webhooks enviados. "Simulado" = sin SMTP o webhook configurado en .env.</p><div class="tbl" id="buzon"></div></section>
+  <section id="v-auditoria" class="view" hidden><h2>Auditoría</h2><button class="btn ghost" id="btnResp">Crear respaldo de la base</button> <span id="respMsg" class="muted"></span><div class="tbl" id="audit"></div></section>
+</main>
+
+<dialog id="dlg">
+  <form id="qForm" method="dialog">
+    <h2 id="qTitle">Cotizar</h2>
+    <p id="qSub" class="muted"></p>
+    <div class="two">
+      <div><label for="qNombre">Nombre</label><input id="qNombre" required maxlength="80"></div>
+      <div><label for="qEmail">Correo</label><input id="qEmail" type="email" required maxlength="120"></div>
+      <div><label for="qTel">Teléfono (opcional)</label><input id="qTel" maxlength="20"></div>
+      <div><label for="qSeg">Tipo de cliente</label><select id="qSeg"><option>Particular</option><option>Taller</option></select></div>
+      <div><label for="qCanal">¿Por dónde nos encontraste?</label><select id="qCanal"></select></div>
+      <div><label for="qCant">Cantidad</label><input id="qCant" type="number" min="1" max="50" value="1"></div>
+    </div>
+    <label for="qVeh">Vehículo (marca, línea, año)</label><input id="qVeh" maxlength="80">
+    <label for="qMsg">Mensaje (opcional)</label><textarea id="qMsg" maxlength="500" rows="2"></textarea>
+    <label class="chk"><input type="checkbox" id="qDatos"> Autorizo el tratamiento de mis datos para cotizar y vender (Ley 1581 de 2012). <b>Obligatorio.</b></label>
+    <label class="chk"><input type="checkbox" id="qSegui"> Autorizo que me envíen máximo 2 recordatorios sobre esta cotización (opcional; puedo darme de baja).</label>
+    <p id="qErr" class="err"></p>
+    <div id="qOut"></div>
+    <div class="row end"><button type="button" class="btn ghost" id="qCerrar">Cerrar</button><button type="submit" class="btn" id="qEnviar">Solicitar cotización</button></div>
+  </form>
+</dialog>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

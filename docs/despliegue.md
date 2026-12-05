@@ -5,7 +5,7 @@
 | Opción | Estado | Cómo se entra |
 |---|---|---|
 | **Local (obligatorio)** | Listo | `iniciar.bat` (Windows) o `./iniciar.sh` → http://localhost:3000 |
-| **Render (URL pública HTTPS)** | Pendiente de crear el servicio con la cuenta del equipo | `https://<servicio>.onrender.com` (anotar en `integrantes.txt`) |
+| **Render (URL pública HTTPS)** | Publicado (plan gratuito, Blueprint) | https://carsystem-mesa-b09.onrender.com |
 
 ## Por qué
 

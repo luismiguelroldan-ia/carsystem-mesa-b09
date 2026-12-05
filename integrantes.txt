@@ -1,5 +1,5 @@
 Mesa B-09 · Carsystem 360 · MVP nivel alto
-Integrantes: Luis Miguel
+Integrantes: Laura González (coordinación) · Luis Miguel Roldán (interfaz y API) · Julián Andrés Cortés (seguridad) · Juan Andrés Escobar (datos y pruebas) · Natalia Gómez (E-Commerce) · Luisa Arteaga (contenidos y publicaciones)
 URL del MVP: https://carsystem-mesa-b09.onrender.com
 URL de la API: https://carsystem-mesa-b09.onrender.com/api
 Repositorio: https://github.com/luismiguelroldan-ia/carsystem-mesa-b09

@@ -22,7 +22,7 @@ La configuración está en `render.yaml`: Node 24, comandos de build y arranque,
 y contraseñas/token generados al azar por Render.
 
 1. render.com → *Get Started* → entrar con GitHub y autorizar el repositorio `carsystem-mesa-b09`.
-2. *New → Blueprint* → elegir el repositorio → *Apply*. Los campos opcionales (`GEMINI_API_KEY`, `WEBHOOK_URL`, `SMTP_*`) pueden quedar vacíos.
+2. *New → Blueprint* → elegir el repositorio → *Apply*. Los campos opcionales (`GEMINI_API_KEY`, `BREVO_API_KEY`, `MAIL_FROM`, `WEBHOOK_URL`) pueden quedar vacíos y llenarse después en *Environment*.
 3. Esperar el primer despliegue (3–5 min) y abrir la URL `https://carsystem-mesa-b09.onrender.com` (o la que asigne Render).
 4. Contraseñas de prueba: servicio → *Environment* → `PASS_GERENCIA` y `PASS_ASESOR`.
 5. Probar el guion del README. La URL pública para el enlace de baja se toma de `RENDER_EXTERNAL_URL`.
@@ -34,4 +34,5 @@ y contraseñas/token generados al azar por Render.
 - Claves solo en *Environment* de Render, nunca en el repositorio.
 - Usuarios de prueba con contraseñas aleatorias, entregadas en el formulario docente (nunca en el repositorio).
 - Dos pasos en GitHub y Render.
-- Al terminar la calificación: suspender el servicio y revocar la clave de Gemini y el token de BI.
+- Activos en producción: Gemini (`gemini-2.5-flash-lite`) y correo por Brevo (API HTTPS, porque Render gratuito bloquea SMTP).
+- Al terminar la calificación: suspender el servicio y revocar las claves de Gemini y Brevo y el token de BI.

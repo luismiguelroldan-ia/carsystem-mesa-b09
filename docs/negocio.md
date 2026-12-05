@@ -42,6 +42,20 @@ Ver `docs/evidencias/evaluacion-ia.md` (`npm run evaluar-ia`). Completar con la 
 
 ## Recomendación firmada por disciplina
 
-- **Marketing digital**: reasignar la pauta de CMP-01 a la difusión de talleres (CMP-03), que vendió $2,9 M sin inversión; medir todo con `?c=`. — *firma pendiente*
-- **Contenidos digitales**: publicar la base de conocimiento como respuestas rápidas en WhatsApp e Instagram y mantener la versión v2 de instrucciones. — *firma pendiente*
-- **E-Commerce**: priorizar la reposición de los SKU bajo el punto de reorden y sostener la oferta de inauguración solo en particulares. — *firma pendiente*
+Cada responsable lee su recomendación y la firma reemplazando `pendiente` por su nombre y la fecha
+(idealmente en un commit hecho por ella misma, para que la firma quede en el historial).
+
+| Disciplina | Recomendación | Responsable | Firma |
+|---|---|---|---|
+| Marketing digital | Reasignar la pauta de CMP-01 (ROAS 0,09x) a la difusión de talleres (CMP-03), que vendió $2,9 M sin inversión; medir todo con `?c=`. | Luisa Arteaga | pendiente |
+| Contenidos digitales | Publicar la base de conocimiento como respuestas rápidas en WhatsApp e Instagram y mantener la versión v2 de las instrucciones de Gemini. | Luisa Arteaga | pendiente |
+| E-Commerce | Priorizar la reposición de los SKU bajo el punto de reorden y sostener la oferta de inauguración solo para particulares, sin romper el margen mínimo de 20 %. | Natalia Gómez | pendiente |
+
+## Tablero: por qué no usamos Power BI
+
+El MVP ya trae su propio **tablero en tiempo real** (pestaña *Tablero*, `GET /api/indicadores`) con los 9 indicadores
+frente a su línea base y su meta, y se actualiza solo cada 10 segundos. Por eso no se construyó un `.pbix`:
+
+- El tablero vive dentro del mismo sistema, con el mismo login y los mismos roles: no hay que exportar datos ni compartir credenciales.
+- El tiempo de respuesta cambia en cuanto entra una cotización, que es lo que pide el criterio ("el tiempo cambia al actualizar").
+- Si Carsystem quiere Power BI más adelante, la API ya expone las tablas de solo lectura (`/api/bi/<tabla>`, ver `docs/powerbi.md`).

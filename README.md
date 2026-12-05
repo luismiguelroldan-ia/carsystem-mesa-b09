@@ -40,7 +40,8 @@ Las contraseñas de los usuarios de prueba quedan en `.env` (`PASS_GERENCIA`, `P
 | Variable | Para qué | Sin ella |
 |---|---|---|
 | `GEMINI_API_KEY` | urgencia y borrador en la bandeja; preguntas frecuentes | regla local equivalente |
-| `SMTP_*` | envío real de correos | se registra como *simulado* en el Buzón |
+| `BREVO_API_KEY`, `MAIL_FROM` | envío real de correos por API (funciona en Render) | se registra como *simulado* en el Buzón |
+| `SMTP_*` | correo por SMTP (solo local: Render gratuito bloquea SMTP) | — |
 | `WEBHOOK_URL` | seguimiento en Make, n8n o webhook.site | *simulado* en el Buzón |
 | `BI_TOKEN` | Power BI (`/api/bi/<tabla>?token=`) | se genera solo |
 
@@ -61,7 +62,7 @@ src/db.js          esquema relacional, carga de CSV, auditoría
 src/pricing.js     reglas de precio (segmento, RFM, oferta, margen mínimo)
 src/security.js    hash scrypt, sesiones, roles, validación, cabeceras
 src/ai.js          Gemini (solo servidor), instrucciones versionadas, filtro de precios
-src/notify.js      correo SMTP y webhook
+src/notify.js      correo (Brevo por API o SMTP) y webhook
 src/analytics.js   9 indicadores, RFM, ROAS, punto de reorden
 public/            interfaz (solo habla con /api)
 docs/              despliegue, seguridad, negocio, Power BI, aportes, nota de IA, evidencias

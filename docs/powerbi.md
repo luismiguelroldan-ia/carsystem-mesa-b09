@@ -1,5 +1,9 @@
 # Power BI · conector Web sobre endpoints de solo lectura
 
+> **Decisión del equipo:** para la entrega no se construyó un `.pbix`. El MVP tiene su propio tablero en tiempo real
+> con los 9 indicadores, línea base y meta (ver la justificación en `docs/negocio.md`). Esta guía queda para conectar
+> Power BI si Carsystem lo necesita después; los endpoints ya están activos.
+
 La API expone 4 tablas de solo lectura, protegidas con `BI_TOKEN` (en `.env`):
 
 | Tabla | URL |

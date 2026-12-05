@@ -18,9 +18,23 @@ function guardar(m) {
     .run(m.cotizacion_id ?? null, m.tipo, m.destino ?? null, m.asunto ?? null, m.cuerpo ?? null, m.version ?? null, m.estado, m.detalle ?? null);
 }
 
+// Brevo por HTTPS: funciona en Render gratuito, que bloquea los puertos SMTP de salida.
+async function brevo({ para, asunto, texto }) {
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ sender: { email: process.env.MAIL_FROM, name: process.env.MAIL_FROM_NAME || 'Carsystem Repuestos' }, to: [{ email: para }], subject: asunto, textContent: texto }),
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!r.ok) throw new Error(`Brevo ${r.status}: ${(await r.text()).slice(0, 200)}`);
+}
+
 async function enviarCorreo({ cotizacion_id, para, asunto, texto, tipo = 'correo', version = null }) {
+  if (process.env.BREVO_API_KEY && process.env.MAIL_FROM) {
+    try { await brevo({ para, asunto, texto }); guardar({ cotizacion_id, tipo, destino: para, asunto, cuerpo: texto, version, estado: 'enviado', detalle: 'Brevo' }); return 'enviado'; }
+    catch (e) { guardar({ cotizacion_id, tipo, destino: para, asunto, cuerpo: texto, version, estado: 'error', detalle: e.message }); return 'error'; }
+  }
   const t = smtp();
-  if (!t) { guardar({ cotizacion_id, tipo, destino: para, asunto, cuerpo: texto, version, estado: 'simulado', detalle: 'Sin SMTP en .env: se registra en el Buzón' }); return 'simulado'; }
+  if (!t) { guardar({ cotizacion_id, tipo, destino: para, asunto, cuerpo: texto, version, estado: 'simulado', detalle: 'Sin BREVO_API_KEY ni SMTP: se registra en el Buzón' }); return 'simulado'; }
   try {
     await t.sendMail({ from: process.env.SMTP_FROM || process.env.SMTP_USER, to: para, subject: asunto, text: texto });
     guardar({ cotizacion_id, tipo, destino: para, asunto, cuerpo: texto, version, estado: 'enviado' }); return 'enviado';

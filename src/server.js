@@ -23,6 +23,10 @@ const ahora = () => new Date().toISOString();
 const hoy = () => new Date().toISOString().slice(0, 10);
 const min = (a, b) => (new Date(b) - new Date(a)) / 60000;
 const fmt = n => '$' + Math.round(n).toLocaleString('es-CO');
+// horas siempre en hora de Colombia (el servidor de Render corre en UTC)
+const TZ = { timeZone: 'America/Bogota' };
+const horaCo = iso => new Date(iso).toLocaleString('es-CO', { ...TZ, dateStyle: 'long', timeStyle: 'short' });
+const duracion = (a, b) => { const s = (new Date(b) - new Date(a)) / 1000; return s < 1.5 ? '1 segundo' : s < 60 ? Math.round(s) + ' segundos' : s < 3600 ? Math.round(s / 60) + ' minutos' : (s / 3600).toFixed(1).replace('.', ',') + ' horas'; };
 const err = (res, e, code = 400) => res.status(code).json({ error: e.message || String(e) });
 const CANALES = ['WhatsApp', 'Instagram', 'Facebook', 'Teléfono', 'Correo', 'Mostrador', 'Web'];
 
@@ -105,7 +109,7 @@ app.post('/api/solicitudes', async (req, res) => {
     const respondida = ahora();
     const r = db.prepare(`INSERT INTO cotizaciones (codigo,cliente_id,sku,cantidad,canal,campana,vehiculo,mensaje,precio_unit,total,regla,vigencia_hasta,estado,automatica,sugerencia_sku,ab_version,recibida_en,respondida_en,minutos_respuesta)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,'enviada',1,?,?,?,?,?)`).run(codigo, c.id, p.sku, b.cantidad, b.canal, b.campana, b.vehiculo, b.mensaje, pr.unit, total, pr.aplicadas.join(' · ') || 'Precio de lista', vig, sug?.sku || null, ab, recibida, respondida, min(recibida, respondida));
-    const texto = `Hola ${b.nombre.split(' ')[0]},\n\nGracias por escribir a Carsystem. Su cotización ${codigo}:\n\n${b.cantidad} × ${p.nombre} (${p.sku})\nPrecio unitario: ${fmt(pr.unit)}${pr.aplicadas.length ? ` (${pr.aplicadas.join(', ')})` : ''}\nTotal: ${fmt(total)} (domicilio aparte; se informa antes de enviar)\nVigencia: hasta ${new Date(vig).toLocaleDateString('es-CO')}\nGarantía: ${p.garantia_meses} meses\n${sug ? `\nPara su vehículo también tenemos: ${sug.nombre} (${sug.sku}).\n` : ''}\nResponda este correo o escríbanos por WhatsApp para confirmar.\n\nCarsystem · Repuestos automotrices · Medellín`;
+    const texto = `Hola ${b.nombre.split(' ')[0]},\n\nGracias por escribir a Carsystem. Su cotización ${codigo}:\n\nSolicitud recibida: ${horaCo(recibida)}\nRespondida: ${horaCo(respondida)} (en ${duracion(recibida, respondida)})\n\n${b.cantidad} × ${p.nombre} (${p.sku})\nPrecio unitario: ${fmt(pr.unit)}${pr.aplicadas.length ? ` (${pr.aplicadas.join(', ')})` : ''}\nTotal: ${fmt(total)} (domicilio aparte; se informa antes de enviar)\nVigencia: hasta ${horaCo(vig)}\nGarantía: ${p.garantia_meses} meses\n${sug ? `\nPara su vehículo también tenemos: ${sug.nombre} (${sug.sku}).\n` : ''}\nResponda este correo o escríbanos por WhatsApp para confirmar.\n\nCarsystem · Repuestos automotrices · Medellín`;
     const estado = await enviarCorreo({ cotizacion_id: r.lastInsertRowid, para: b.email, asunto: `Cotización ${codigo} · ${p.nombre}`, texto });
     audit(null, 'cotizacion_automatica', codigo, { sku: p.sku, total, correo: estado });
     return res.json({ codigo, automatica: true, precio_unit: pr.unit, total, vigencia_hasta: vig, regla: pr.aplicadas, correo: estado, segundos: Math.round(min(recibida, ahora()) * 600) / 10, sugerencia: sug || null });
@@ -153,8 +157,8 @@ app.post('/api/cotizaciones/:id/responder', requiere('asesor', 'gerencia'), asyn
     const p = db.prepare('SELECT * FROM productos WHERE sku = ?').get(q.sku);
     const c = db.prepare('SELECT * FROM clientes WHERE id = ?').get(q.cliente_id);
     const pr = calcularPrecio(p, { segmento: c.segmento, credito: c.credito, rfm: segmentoRfm(c.id) }, contextoPrecio());
-    const cuerpo = texto.replaceAll('{PRECIO}', fmt(pr.unit)) + `\n\nCotización ${q.codigo}: ${q.cantidad} × ${p.nombre}, ${fmt(pr.unit)} c/u, total ${fmt(pr.unit * q.cantidad)}.`;
     const t = ahora(), vig = vigencia(t, +param('vigencia_dias', 3));
+    const cuerpo = texto.replaceAll('{PRECIO}', fmt(pr.unit)) + `\n\nCotización ${q.codigo}: ${q.cantidad} × ${p.nombre}, ${fmt(pr.unit)} c/u, total ${fmt(pr.unit * q.cantidad)}.\nSolicitud recibida: ${horaCo(q.recibida_en)} · respondida: ${horaCo(t)} (en ${duracion(q.recibida_en, t)})\nVigencia: hasta ${horaCo(vig)}`;
     db.prepare(`UPDATE cotizaciones SET estado='enviada', precio_unit=?, total=?, regla=?, vigencia_hasta=?, respondida_en=?, minutos_respuesta=?, asesor=? WHERE id=?`)
       .run(pr.unit, pr.unit * q.cantidad, pr.aplicadas.join(' · ') || 'Precio de lista', vig, t, min(q.recibida_en, t), req.user.usuario, id);
     const estado = await enviarCorreo({ cotizacion_id: id, para: q.email, asunto: `Cotización ${q.codigo} · ${p.nombre}`, texto: cuerpo });

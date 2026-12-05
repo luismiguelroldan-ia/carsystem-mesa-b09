@@ -23,7 +23,9 @@ function nav() {
   $('#nav').innerHTML = items.map(([k, l]) => `<button data-v="${k}">${l}</button>`).join('');
   $('#who').innerHTML = USER ? `${esc(USER.nombre)} · ${USER.rol} <button id="salir">Salir</button>` : '<button id="entrar">Equipo</button>';
 }
+let VISTA = 'publico', EDITANDO = false;
 function ver(v) {
+  VISTA = v; EDITANDO = false;
   document.querySelectorAll('.view').forEach(s => s.hidden = s.id !== 'v-' + v);
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   ({ bandeja: cargarBandeja, cotizaciones: cargarCotis, tablero: cargarTablero, inventario: cargarInv, campanas: cargarCamp, rfm: cargarRfm, buzon: cargarBuzon, auditoria: cargarAudit }[v] || (() => {}))();
@@ -67,7 +69,7 @@ function abrirCotizar(sku) {
   const m = $('#fMarca').value, l = $('#fLinea').value, a = $('#fAnio').value; $('#qVeh').value = [m, l, a].filter(Boolean).join(' ');
   $('#qOut').innerHTML = ''; $('#qErr').textContent = ''; $('#qEnviar').hidden = false; $('#dlg').showModal();
 }
-$('#qCerrar').addEventListener('click', () => $('#dlg').close());
+$('#qCerrar').addEventListener('click', () => { $('#dlg').close(); buscar(); });
 $('#qForm').addEventListener('submit', async e => {
   e.preventDefault(); $('#qErr').textContent = ''; $('#qEnviar').disabled = true;
   try {
@@ -106,7 +108,7 @@ async function cargarBandeja() {
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-resp]'); if (!b) return; b.disabled = true;
-  try { const r = await api(`/api/cotizaciones/${b.dataset.resp}/responder`, { method: 'POST', body: { texto: $('#r' + b.dataset.resp).value } }); toast('Respuesta enviada (' + r.correo + ')'); cargarBandeja(); }
+  try { const r = await api(`/api/cotizaciones/${b.dataset.resp}/responder`, { method: 'POST', body: { texto: $('#r' + b.dataset.resp).value } }); toast('Respuesta enviada (' + r.correo + ')'); EDITANDO = false; cargarBandeja(); }
   catch (er) { toast(er.message); b.disabled = false; }
 });
 
@@ -157,7 +159,7 @@ async function cargarInv() {
 }
 document.addEventListener('change', async e => {
   const i = e.target.closest('[data-precio]'); if (!i) return;
-  try { await api(`/api/productos/${i.dataset.precio}/precio`, { method: 'PUT', body: { precio: +i.value } }); toast('Precio actualizado y auditado'); cargarInv(); } catch (er) { toast(er.message); cargarInv(); }
+  try { await api(`/api/productos/${i.dataset.precio}/precio`, { method: 'PUT', body: { precio: +i.value } }); toast('Precio actualizado y auditado'); EDITANDO = false; cargarInv(); } catch (er) { toast(er.message); EDITANDO = false; cargarInv(); }
 });
 
 async function cargarCamp() {
@@ -180,5 +182,18 @@ async function cargarAudit() {
   $('#audit').innerHTML = `<table><tr><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Acción</th><th>Entidad</th><th>Detalle</th></tr>${L.map(a => `<tr><td>${fecha(a.fecha)}</td><td>${esc(a.usuario)}</td><td>${esc(a.rol || '')}</td><td>${esc(a.accion)}</td><td>${esc(a.entidad || '')}</td><td><code>${esc(a.detalle || '')}</code></td></tr>`).join('')}</table>`;
 }
 $('#btnResp').addEventListener('click', async () => { try { const r = await api('/api/respaldo', { method: 'POST' }); $('#respMsg').textContent = 'Respaldo: ' + r.archivo; cargarAudit(); } catch (er) { toast(er.message); } });
+
+// ---------- actualización en vivo ----------
+// Cada 10 s se recarga la vista abierta (existencias, bandeja, tablero…) sin recargar la página.
+// No interrumpe: se salta si hay un formulario abierto o el usuario está escribiendo en la vista.
+document.addEventListener('input', e => { if (e.target.closest('main')) EDITANDO = true; });
+const REFRESCAR = { publico: () => buscar(), bandeja: cargarBandeja, cotizaciones: cargarCotis, tablero: cargarTablero, inventario: cargarInv, campanas: cargarCamp, buzon: cargarBuzon, auditoria: cargarAudit };
+setInterval(() => {
+  if (document.hidden || $('#dlg').open || EDITANDO) return;
+  const foco = document.activeElement;
+  if (foco && /INPUT|TEXTAREA|SELECT/.test(foco.tagName) && foco.closest('main')) return;
+  if (VISTA !== 'publico' && !USER) return;
+  (REFRESCAR[VISTA] || (() => {}))()?.catch?.(() => {});
+}, 10000);
 
 (async () => { try { USER = await api('/api/yo'); } catch { USER = null; } nav(); ver('publico'); initCatalogo(); })();

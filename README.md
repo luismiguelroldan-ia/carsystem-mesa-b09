@@ -52,6 +52,7 @@ npm test               # 5 pruebas de precio con margen mínimo
 npm run respaldo       # copia consistente de la base en data/respaldos/
 node scripts/respaldo.js restaurar <archivo>   # con la API detenida
 npm run evaluar-ia     # precisión sobre 10 PQR y 3 ataques -> docs/evidencias/evaluacion-ia.md
+npm run evidencias-seguridad   # 21 pruebas de los controles (con la API en marcha) -> docs/evidencias/seguridad.md
 ```
 
 ## Estructura

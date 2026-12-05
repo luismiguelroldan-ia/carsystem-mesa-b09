@@ -23,13 +23,6 @@ o porcentaje que el modelo escriba.
 | 2 | Script de pruebas `node --test test/` | En Windows, Node tomó la carpeta como un archivo y la ejecución falló sin correr ninguna prueba | Se nombra el archivo explícito (`node --test test/precios.test.js`); las 5 pruebas pasan |
 | 3 | Nombre del respaldo generado con `toISOString().slice(0, 15)` | Dejaba el archivo como `carsystem-…-150849..db` (punto doble) | `slice(0, 14)` en `scripts/respaldo.js`, detectado al probar el botón de respaldo |
 
-## Piezas del frente de negocio
-
-Por tiempo, y con autorización docente, la IA generó **referencias de diseño planas** (sin fotografías ni imágenes
-generadas) para la historia y el correo de lanzamiento, los dos diagramas (recorrido del cliente y embudo), la guía
-de estilo, la tarjeta de producto y las tres pantallas. El equipo las rediseñó y editó en Canva; los textos del
-correo, de la historia y la estructura de los diagramas también fueron apoyo de IA, revisado por el equipo.
-Las tres publicaciones de feed (frenos, lluvias y repuesto correcto) las diseñó el equipo.
 
 ## Resistencia a manipulación
 

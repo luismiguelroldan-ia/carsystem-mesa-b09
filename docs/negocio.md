@@ -1,8 +1,33 @@
 # Informe de negocio · componente 8 (relacionamiento)
 
 > Recorrido por segmento: **taller** recurrente y a crédito; **particular** de una compra.
-> Las piezas visuales (lanzamiento, plantillas, diagramas) se diseñan a mano en Canva o Figma, sin imágenes generadas
-> por IA, y sus enlaces de visualización se agregan aquí. **Pendiente: enlaces de Canva/Figma.**
+> Las piezas visuales (lanzamiento, plantillas, diagramas) se diseñan en Canva; sus enlaces de visualización están abajo.
+
+## Piezas de comunicación (Canva)
+
+| Pieza | Formato | Campaña en el MVP | Enlace del MVP | Archivo |
+|---|---|---|---|---|
+| Publicación «Antes de viajar, revisa tus frenos» | Post 4:5 | CMP-01 · Vacaciones: revisa tus frenos | `/?c=WA-CMP01` | [post-frenos.webp](negocio/piezas/post-frenos.webp) |
+| Publicación «Que la lluvia no te tome por sorpresa» | Post 4:5 | CMP-02 · Temporada de lluvias: baterías | `/?c=WA-CMP02` | [post-lluvias-baterias.webp](negocio/piezas/post-lluvias-baterias.webp) |
+| Publicación «Todo comienza con encontrar el repuesto correcto» | Post 4:5 | Lanzamiento nueva imagen | `/?c=WA-LANZ26` | [post-repuesto-correcto.webp](negocio/piezas/post-repuesto-correcto.webp) |
+| Historia «Carsystem evoluciona. Tus repuestos, más cerca» | Historia 9:16 | Lanzamiento nueva imagen | `/?c=WA-LANZ26` | [historia-lanzamiento.webp](negocio/piezas/historia-lanzamiento.webp) |
+
+**Enlaces de visualización en Canva**
+- Publicaciones: https://canva.link/gjb2qmdzp4msdco
+- Historia: https://canva.link/yo6iuuai7jbn31f
+
+Cada pieza lleva al catálogo con su código de campaña (`https://carsystem-mesa-b09.onrender.com/?c=...`): la cotización
+queda atribuida y su ROAS se ve en la pestaña *Campañas*.
+
+<p>
+<img src="negocio/piezas/post-frenos.webp" width="23%" alt="Publicación frenos">
+<img src="negocio/piezas/post-lluvias-baterias.webp" width="23%" alt="Publicación lluvias y baterías">
+<img src="negocio/piezas/post-repuesto-correcto.webp" width="23%" alt="Publicación repuesto correcto">
+<img src="negocio/piezas/historia-lanzamiento.webp" width="16%" alt="Historia de lanzamiento">
+</p>
+
+**Pendiente:** correo de lanzamiento, 3 pantallas, guía de estilo, 2 diagramas (recorrido y embudo) y tarjeta de producto.
+**Fuente de las fotos:** _(anotar banco y autor de cada foto, por ejemplo «Pexels, autor X»)_.
 
 ## Lo que el MVP ya usa en funcionamiento
 

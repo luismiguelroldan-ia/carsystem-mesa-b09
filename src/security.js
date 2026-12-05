@@ -33,20 +33,22 @@ const HORAS = 8;
 const intentos = new Map(); // ip -> [timestamps]
 
 function login(req, res) {
-  const ip = req.ip;
-  const ahora = Date.now();
-  const lista = (intentos.get(ip) || []).filter(t => ahora - t < 15 * 60e3);
-  if (lista.length >= 8) return res.status(429).json({ error: 'Demasiados intentos. Espere 15 minutos.' });
   const { usuario, clave } = req.body || {};
   if (typeof usuario !== 'string' || typeof clave !== 'string' || usuario.length > 40 || clave.length > 200)
     return res.status(400).json({ error: 'Usuario y contraseña son obligatorios.' });
+  // el bloqueo cuenta por IP real del cliente y usuario: detrás del proxy de Render todos llegan con la misma IP del proxy
+  const ip = String(req.headers['x-forwarded-for'] || req.ip).split(',')[0].trim();
+  const clave_bloqueo = ip + '|' + usuario.trim().toLowerCase();
+  const ahora = Date.now();
+  const lista = (intentos.get(clave_bloqueo) || []).filter(t => ahora - t < 15 * 60e3);
+  if (lista.length >= 8) return res.status(429).json({ error: 'Demasiados intentos con este usuario. Espere 15 minutos.' });
   const u = open().prepare('SELECT * FROM usuarios WHERE usuario = ? AND activo = 1').get(usuario.trim().toLowerCase());
   if (!u || !verify(clave, u.salt, u.hash)) {
-    lista.push(ahora); intentos.set(ip, lista);
+    lista.push(ahora); intentos.set(clave_bloqueo, lista);
     audit({ usuario: usuario.slice(0, 40) }, 'login_fallido', 'usuarios', { ip });
     return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
   }
-  intentos.delete(ip);
+  intentos.delete(clave_bloqueo);
   const token = crypto.randomBytes(32).toString('hex');
   SESIONES.set(token, { usuario: u.usuario, rol: u.rol, nombre: u.nombre, expira: ahora + HORAS * 3600e3 });
   audit(u, 'login', 'usuarios', null);

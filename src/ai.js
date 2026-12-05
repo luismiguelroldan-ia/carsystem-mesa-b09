@@ -2,7 +2,7 @@
 // A Gemini solo van datos del expediente (producto, vehículo, canal, mensaje del cliente), nunca correo ni teléfono.
 const { open, param } = require('./db');
 
-const MODEL = () => process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL = () => process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 
 // Instrucciones versionadas (Contenidos). v2 corrige v1: v1 dejaba que el borrador mencionara precios.
 const INSTRUCCIONES = {

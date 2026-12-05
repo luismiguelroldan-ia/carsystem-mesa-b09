@@ -19,7 +19,7 @@ services:
       - key: ROAS_UMBRAL
         value: "3"
       - key: GEMINI_MODEL
-        value: gemini-2.5-flash-lite
+        value: gemini-3.5-flash-lite
       # Render genera valores aleatorios; se ven en la pestaña Environment del servicio
       - key: PASS_GERENCIA
         generateValue: true

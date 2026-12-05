@@ -34,5 +34,5 @@ y contraseñas/token generados al azar por Render.
 - Claves solo en *Environment* de Render, nunca en el repositorio.
 - Usuarios de prueba con contraseñas aleatorias, entregadas en el formulario docente (nunca en el repositorio).
 - Dos pasos en GitHub y Render.
-- Activos en producción: Gemini (`gemini-2.5-flash-lite`) y correo por Brevo (API HTTPS, porque Render gratuito bloquea SMTP).
+- Activos en producción: Gemini (`gemini-3.5-flash-lite`) y correo por Brevo (API HTTPS, porque Render gratuito bloquea SMTP).
 - Al terminar la calificación: suspender el servicio y revocar las claves de Gemini y Brevo y el token de BI.

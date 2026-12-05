@@ -56,7 +56,7 @@
   <section id="v-inventario" class="view" hidden><h2>Inventario y punto de reorden</h2><p class="muted">Existencias reales (conteo físico) frente a la hoja anterior. Solo gerencia cambia precios; la API exige el margen mínimo.</p><div class="tbl" id="inv"></div></section>
   <section id="v-campanas" class="view" hidden><h2>Campañas · ROAS y costo por venta</h2><div class="tbl" id="camp"></div></section>
   <section id="v-rfm" class="view" hidden><h2>Cartera RFM</h2><p class="muted">Solo gerencia. Recencia, frecuencia y monto de compra por cliente.</p><div class="tbl" id="rfm"></div></section>
-  <section id="v-buzon" class="view" hidden><h2>Buzón de salida</h2><p class="muted">Correos y webhooks enviados. "Simulado" = sin SMTP o webhook configurado en .env.</p><div class="tbl" id="buzon"></div></section>
+  <section id="v-buzon" class="view" hidden><h2>Buzón de salida</h2><p class="muted">Correos y webhooks enviados. "Simulado" = sin servicio de correo o webhook configurado. Si dice "error", debajo aparece el motivo.</p><div class="tbl" id="buzon"></div></section>
   <section id="v-auditoria" class="view" hidden><h2>Auditoría</h2><button class="btn ghost" id="btnResp">Crear respaldo de la base</button> <span id="respMsg" class="muted"></span><div class="tbl" id="audit"></div></section>
 </main>
 

@@ -175,7 +175,7 @@ async function cargarRfm() {
 }
 async function cargarBuzon() {
   const L = await api('/api/mensajes');
-  $('#buzon').innerHTML = `<table><tr><th>Fecha</th><th>Tipo</th><th>Destino</th><th>Asunto</th><th>Versión</th><th>Estado</th><th>Contenido</th></tr>${L.map(m => `<tr><td>${fecha(m.fecha)}</td><td>${m.tipo}</td><td>${esc(m.destino)}</td><td>${esc(m.asunto)}</td><td>${esc(m.version || '')}</td><td><span class="pill ${m.estado === 'enviado' ? 'p-ok' : m.estado === 'error' ? 'p-bad' : 'p-n'}">${m.estado}</span></td><td><details><summary>ver</summary><pre style="white-space:pre-wrap;font:12px var(--fb)">${esc(m.cuerpo)}</pre></details></td></tr>`).join('')}</table>`;
+  $('#buzon').innerHTML = `<table><tr><th>Fecha</th><th>Tipo</th><th>Destino</th><th>Asunto</th><th>Versión</th><th>Estado</th><th>Contenido</th></tr>${L.map(m => `<tr><td>${fecha(m.fecha)}</td><td>${m.tipo}</td><td>${esc(m.destino)}</td><td>${esc(m.asunto)}</td><td>${esc(m.version || '')}</td><td><span class="pill ${m.estado === 'enviado' ? 'p-ok' : m.estado === 'error' ? 'p-bad' : 'p-n'}">${m.estado}</span>${m.detalle ? `<div class="muted" style="font-size:12px;max-width:260px">${esc(m.detalle)}</div>` : ''}</td><td><details><summary>ver</summary><pre style="white-space:pre-wrap;font:12px var(--fb)">${esc(m.cuerpo)}</pre></details></td></tr>`).join('')}</table>`;
 }
 async function cargarAudit() {
   const L = await api('/api/auditoria');

@@ -26,7 +26,35 @@ queda atribuida y su ROAS se ve en la pestaña *Campañas*.
 <img src="negocio/piezas/historia-lanzamiento.webp" width="16%" alt="Historia de lanzamiento">
 </p>
 
-**Pendiente:** correo de lanzamiento, 3 pantallas, guía de estilo, 2 diagramas (recorrido y embudo) y tarjeta de producto.
+## Plantillas, pantallas y diagramas (Canva)
+
+Enlace de visualización en Canva (8 páginas, diseño *FlujosCarsystem*): https://canva.link/cfayjkh24bsjfzj
+
+| # | Pieza | Disciplina | Archivo |
+|---|---|---|---|
+| 1 | Tarjeta de producto | E-Commerce · plantilla | [tarjeta-de-producto.png](negocio/piezas/tarjeta-de-producto.png) |
+| 2 | Correo de lanzamiento (asunto, preencabezado, `?c=WA-LANZ26` y enlace de baja) | Contenidos · lanzamiento | [correo-lanzamiento.png](negocio/piezas/correo-lanzamiento.png) |
+| 3 | Diagrama 2 · Embudo de ventas | E-Commerce · diagrama | [diagrama-embudo.png](negocio/piezas/diagrama-embudo.png) |
+| 4 | Diagrama 1 · Recorrido del cliente (antes y con el MVP) | E-Commerce · diagrama | [diagrama-recorrido-cliente.png](negocio/piezas/diagrama-recorrido-cliente.png) |
+| 5 | Guía de estilo | Contenidos · plantillas del front | [guia-de-estilo.png](negocio/piezas/guia-de-estilo.png) |
+| 6 | Pantalla 1 · Catálogo por vehículo | Contenidos · pantallas | [pantalla-1-catalogo.png](negocio/piezas/pantalla-1-catalogo.png) |
+| 7 | Pantalla 2 · Formulario de cotización | Contenidos · pantallas | [pantalla-2-cotizacion.png](negocio/piezas/pantalla-2-cotizacion.png) |
+| 8 | Pantalla 3 · Tablero de indicadores | Contenidos · pantallas | [pantalla-3-tablero.png](negocio/piezas/pantalla-3-tablero.png) |
+
+<p>
+<img src="negocio/piezas/diagrama-recorrido-cliente.png" width="49%" alt="Recorrido del cliente">
+<img src="negocio/piezas/diagrama-embudo.png" width="49%" alt="Embudo de ventas">
+<img src="negocio/piezas/pantalla-1-catalogo.png" width="32%" alt="Pantalla catálogo">
+<img src="negocio/piezas/pantalla-2-cotizacion.png" width="32%" alt="Pantalla cotización">
+<img src="negocio/piezas/pantalla-3-tablero.png" width="32%" alt="Pantalla tablero">
+<img src="negocio/piezas/correo-lanzamiento.png" width="32%" alt="Correo de lanzamiento">
+<img src="negocio/piezas/guia-de-estilo.png" width="32%" alt="Guía de estilo">
+<img src="negocio/piezas/tarjeta-de-producto.png" width="32%" alt="Tarjeta de producto">
+</p>
+
+Con esto el frente de negocio cubre los mínimos de la guía: **tres piezas de lanzamiento** (publicación, historia y
+correo), **tres pantallas**, guía de estilo, **dos diagramas** y la plantilla de tarjeta de producto.
+
 **Fuente de las fotos:** _(anotar banco y autor de cada foto, por ejemplo «Pexels, autor X»)_.
 
 ## Lo que el MVP ya usa en funcionamiento

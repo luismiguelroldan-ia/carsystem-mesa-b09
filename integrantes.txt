@@ -2,4 +2,4 @@ Mesa B-09 · Carsystem 360 · MVP nivel alto
 Integrantes: Luis Miguel
 URL del MVP: (pendiente: URL de Render) · local: http://localhost:3000
 URL de la API: (misma URL) /api
-Repositorio: (pendiente: https://github.com/<usuario>/carsystem-mesa-b09)
+Repositorio: https://github.com/luismiguelroldan-ia/carsystem-mesa-b09

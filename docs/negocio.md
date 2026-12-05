@@ -47,9 +47,9 @@ Cada responsable lee su recomendación y la firma reemplazando `pendiente` por s
 
 | Disciplina | Recomendación | Responsable | Firma |
 |---|---|---|---|
-| Marketing digital | Reasignar la pauta de CMP-01 (ROAS 0,09x) a la difusión de talleres (CMP-03), que vendió $2,9 M sin inversión; medir todo con `?c=`. | Luisa Arteaga | pendiente |
-| Contenidos digitales | Publicar la base de conocimiento como respuestas rápidas en WhatsApp e Instagram y mantener la versión v2 de las instrucciones de Gemini. | Luisa Arteaga | pendiente |
-| E-Commerce | Priorizar la reposición de los SKU bajo el punto de reorden y sostener la oferta de inauguración solo para particulares, sin romper el margen mínimo de 20 %. | Natalia Gómez | pendiente |
+| Marketing digital | Reasignar la pauta de CMP-01 (ROAS 0,09x) a la difusión de talleres (CMP-03), que vendió $2,9 M sin inversión; medir todo con `?c=`. | Luisa Arteaga | Luisa Arteaga |
+| Contenidos digitales | Publicar la base de conocimiento como respuestas rápidas en WhatsApp e Instagram y mantener la versión v2 de las instrucciones de Gemini. | Luisa Arteaga | Luisa Arteaga |
+| E-Commerce | Priorizar la reposición de los SKU bajo el punto de reorden y sostener la oferta de inauguración solo para particulares, sin romper el margen mínimo de 20 %. | Natalia Gómez | Natalia Gomez |
 
 ## Tablero: por qué no usamos Power BI
 
